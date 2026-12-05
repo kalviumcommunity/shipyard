@@ -1,8 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import Stars from "./Stars";
 import type { Product } from "../data/products";
 
-// The card takes one typed product as a prop. TypeScript checks every field.
 export default function ProductCard({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.id}`} className="card">
@@ -12,9 +12,20 @@ export default function ProductCard({ product }: { product: Product }) {
           background: `linear-gradient(135deg, ${product.accent}, ${product.accent2})`,
         }}
       >
-        {product.badge && <span className="card-badge">{product.badge}</span>}
-        <span className="card-emoji">{product.emoji}</span>
+        {product.badge && (
+          <span className="card-badge">{product.badge}</span>
+        )}
+
+        <Image
+          src={product.image}
+          alt={product.name}
+          width={460}
+          height={345}
+          className="card-img"
+          sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
+        />
       </div>
+
       <div className="card-body">
         <span className="card-category">{product.category}</span>
         <h2 className="card-name">{product.name}</h2>
