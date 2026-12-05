@@ -1,8 +1,27 @@
+import dynamic from "next/dynamic";
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductCard from "../../components/ProductCard";
 import Stars from "../../components/Stars";
 import { getProduct, products, relatedProducts } from "../../data/products";
+
+const Reviews = dynamic(() => import("./Reviews"), {
+  loading: () => <p className="reviews-loading">Loading reviews…</p>,
+});
+
+type ProductPageProps = { params: { id: string } };
+
+export function generateMetadata({ params }: ProductPageProps): Metadata {
+  const product = getProduct(params.id);
+  if (!product) return { title: "Product not found | ShipYard" };
+
+  return {
+    title: `${product.name} | ShipYard`,
+    description: product.tagline,
+  };
+}
 
 // Pre-build one static page per product at build time.
 export function generateStaticParams() {
@@ -37,7 +56,14 @@ export default function ProductPage({ params }: { params: { id: string } }) {
           }}
         >
           {product.badge && <span className="card-badge">{product.badge}</span>}
-          <span className="detail-emoji">{product.emoji}</span>
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            sizes="(max-width: 719px) 100vw, 340px"
+            className="detail-img"
+            priority
+          />
         </div>
 
         <div className="detail-body">
@@ -56,6 +82,8 @@ export default function ProductPage({ params }: { params: { id: string } }) {
           </ul>
         </div>
       </article>
+
+      <Reviews productId={product.id} productName={product.name} />
 
       {related.length > 0 && (
         <section className="related">
