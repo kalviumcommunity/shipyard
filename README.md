@@ -10,6 +10,8 @@ A product-catalog storefront built from scratch with **Next.js + TypeScript**. T
 - A dynamic **`/products/[id]`** detail route, one page per product.
 - A typed **`ProductCard`** component and a shared `Product` type.
 - A **404** page for ids that do not exist.
+- Locally hosted product photography rendered with `next/image`, and a self-hosted Inter font.
+- Product-specific page metadata and a lazily loaded, interactive customer reviews panel.
 
 ## Run it locally
 
@@ -36,11 +38,14 @@ app/
   not-found.tsx           404 page
   components/
     ProductCard.tsx       typed card, one product per card
+    Reviews.tsx           lazy-loaded interactive reviews
   data/
     products.ts           the Product type + the product list + getProduct()
   products/
     [id]/
       page.tsx            dynamic product detail route
+public/
+  products/               local product photography
 ```
 
 ## Part of a 3-part mini-project

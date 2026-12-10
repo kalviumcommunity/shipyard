@@ -4,6 +4,7 @@ export interface Product {
   name: string;
   tagline: string;
   price: number;
+  image: string;
   category: "Sneakers" | "Audio" | "Wearables" | "Gadgets";
   emoji: string;
   accent: string; // CSS color used for the card art background
@@ -20,6 +21,7 @@ export const products: Product[] = [
     name: "Wave Runner",
     tagline: "Everyday running sneakers built for long miles.",
     price: 129,
+    image: "/products/wave-runner.jpg",
     category: "Sneakers",
     emoji: "👟",
     accent: "#6c8cff",
@@ -35,6 +37,7 @@ export const products: Product[] = [
     name: "Trail Blazer",
     tagline: "Grippy off-road shoes for rough terrain.",
     price: 149,
+    image: "/products/trail-blazer.jpg",
     category: "Sneakers",
     emoji: "🥾",
     accent: "#2f9e6f",
@@ -49,6 +52,7 @@ export const products: Product[] = [
     name: "Pulse Buds",
     tagline: "Wireless earbuds with deep, clean bass.",
     price: 89,
+    image: "/products/pulse-buds.jpg",
     category: "Audio",
     emoji: "🎧",
     accent: "#a06cff",
@@ -64,6 +68,7 @@ export const products: Product[] = [
     name: "Echo Speaker",
     tagline: "A pocket speaker that fills a room.",
     price: 59,
+    image: "/products/echo-speaker.jpg",
     category: "Audio",
     emoji: "🔊",
     accent: "#e8820c",
@@ -78,6 +83,7 @@ export const products: Product[] = [
     name: "Time Keeper",
     tagline: "A smartwatch that tracks everything.",
     price: 199,
+    image: "/products/time-keeper.jpg",
     category: "Wearables",
     emoji: "⌚",
     accent: "#d64d7a",
@@ -93,6 +99,7 @@ export const products: Product[] = [
     name: "Focus Band",
     tagline: "A minimalist fitness tracker.",
     price: 69,
+    image: "/products/focus-band.jpg",
     category: "Wearables",
     emoji: "📿",
     accent: "#1fae9e",
@@ -107,6 +114,7 @@ export const products: Product[] = [
     name: "Power Brick",
     tagline: "A fast charger for every device.",
     price: 49,
+    image: "/products/power-brick.jpg",
     category: "Gadgets",
     emoji: "🔋",
     accent: "#4b63d6",
@@ -121,6 +129,7 @@ export const products: Product[] = [
     name: "Clip Cam",
     tagline: "A tiny action camera for any adventure.",
     price: 119,
+    image: "/products/clip-cam.jpg",
     category: "Gadgets",
     emoji: "📷",
     accent: "#e85d5d",

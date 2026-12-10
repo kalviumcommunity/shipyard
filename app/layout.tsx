@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
 export const metadata: Metadata = {
-  title: "ShipYard",
+  title: "ShipYard | Gear to Build, Run, and Explore",
   description: "Gear for people who build, run, and explore.",
 };
 
@@ -14,7 +21,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <body className={inter.variable}>
         <nav className="nav">
           <div className="nav-inner">
             <Link href="/" className="nav-brand">

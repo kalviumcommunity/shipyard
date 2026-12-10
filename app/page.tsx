@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import ProductCard from "./components/ProductCard";
 import { products, categories } from "./data/products";
+
+export const metadata: Metadata = {
+  title: "Shop Gear | ShipYard",
+  description:
+    "Explore running shoes, audio, wearables, and everyday gadgets at ShipYard.",
+};
 
 export default function HomePage() {
   return (
